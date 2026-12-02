@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * BenchBridge design tokens.
+ * Pages use Tailwind's `blue-*` as the brand colour and `gray-*` as neutrals, so the
+ * palette is re-pointed here: blue → indigo brand, gray → cool slate. One place to rebrand.
+ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-blue-50: #eef2ff;
+  --color-blue-100: #e0e7ff;
+  --color-blue-200: #c7d2fe;
+  --color-blue-300: #a5b4fc;
+  --color-blue-400: #818cf8;
+  --color-blue-500: #6366f1;
+  --color-blue-600: #4f46e5;
+  --color-blue-700: #4338ca;
+  --color-blue-800: #3730a3;
+  --color-blue-900: #312e81;
+  --color-blue-950: #1e1b4b;
+
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+  --color-gray-950: #020617;
+
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--color-gray-50);
+    color: var(--color-gray-900);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+  }
+
+  /* Cards: every white bordered panel gets a soft shadow and rounder corners. */
+  .rounded-lg.border.bg-white {
+    box-shadow: var(--shadow-card);
+    border-radius: 0.75rem;
+  }
+
+  /* Tables */
+  table thead {
+    background: var(--color-gray-50);
+  }
+  table thead th {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-gray-500);
+    white-space: nowrap;
+  }
+  table tbody tr {
+    transition: background-color 120ms;
+  }
+  table tbody tr:hover {
+    background: color-mix(in srgb, var(--color-gray-50) 70%, transparent);
+  }
+  table td {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+
+  /* Native controls */
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-blue-600);
+    width: 1rem;
+    height: 1rem;
+  }
+  input[type="file"] {
+    font-size: 0.875rem;
+  }
+  input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 0.5rem;
+    background: white;
+    padding: 0.4rem 0.75rem;
+    font-weight: 500;
+    color: var(--color-gray-700);
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-blue-100);
+  }
+  :focus-visible {
+    outline-color: var(--color-blue-500);
+  }
+}
