@@ -9,6 +9,7 @@ import { notifyUnclaimedReviewers } from "@/lib/unclaimed-notify";
 import { siteUrl } from "@/lib/env";
 import type { FormState } from "@/components/ui";
 import { safePath } from "@/lib/safe-path";
+import { signupConflict } from "@/lib/signup-guard";
 import { parseApplyNext, pendingApplyMetadata } from "@/lib/pending-apply";
 
 /** Only allow same-site relative redirects. */
@@ -90,6 +91,16 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
   const pending = role === "candidate" ? parseApplyNext(next) : null;
   Object.assign(metadata, pendingApplyMetadata(pending));
 
+  // One account per person: refuse a second account with the same email, phone or name.
+  const conflict = await signupConflict({
+    role,
+    email,
+    phone: metadata.phone,
+    firstName: metadata.first_name,
+    lastName: metadata.last_name,
+  });
+  if (conflict) return { error: conflict };
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -111,6 +122,10 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
     console.error("signup failed", error);
     return { error: "Could not create your account. Please try again." };
   }
+
+  // Supabase hides an existing email by returning a user with no identities (and sends nothing).
+  if (data.user && (data.user.identities?.length ?? 0) === 0)
+    return { error: "An account already exists with this email. Sign in instead, or use “Forgot password”." };
 
   // Tell recruiters about the new candidate (the owner if the record was already claimed).
   // `identities` is empty when Supabase hides that the email already exists — skip then.

@@ -1,0 +1,3 @@
+confirm-signup.html: {{ .Token }} is your BenchBridge verification code
+magic-link-otp.html: {{ .Token }} is your BenchBridge sign-in code
+reset-password.html: {{ .Token }} is your BenchBridge password reset code

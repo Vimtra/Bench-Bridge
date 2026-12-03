@@ -33,39 +33,21 @@ Codes work on any device; links are built with `token_hash`, so they work on any
 4. **Authentication → URL Configuration:** Site URL = your live address (e.g. `https://benchbridge.vercel.app`),
    and add `https://benchbridge.vercel.app/**` to **Redirect URLs** (keep `http://localhost:3000/**` for development).
 
-## 3. Paste these templates (Authentication → Emails → Templates)
+## 3. Paste the branded templates (Authentication → Emails → Templates)
 
-### Confirm signup
-Subject: `Your BenchBridge code: {{ .Token }}`
-```html
-<h2>Welcome to BenchBridge</h2>
-<p>Your verification code is:</p>
-<p style="font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
-<p>Enter it on the sign-up page, or click below to verify:</p>
-<p><a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/dashboard">Verify my email</a></p>
-<p>The code expires in 1 hour. If you didn't sign up, ignore this email.</p>
-<p>— Vimtra bench sales team</p>
-```
+The templates are in [`email-templates/`](email-templates/): BenchBridge header with the "B" logo,
+indigo/slate colours from the site, a large code box, a button, and the email address in the footer.
+They use tables and inline styles, so they render in Gmail, Outlook and phones.
 
-### Magic Link (used for "Email me a sign-in code")
-Subject: `Your BenchBridge sign-in code: {{ .Token }}`
-```html
-<h2>Sign in to BenchBridge</h2>
-<p>Your sign-in code is:</p>
-<p style="font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
-<p>Or click: <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/dashboard">Sign in</a></p>
-<p>The code expires in 1 hour. If you didn't ask for it, ignore this email.</p>
-```
+| Template row in Supabase | File | Subject |
+|---|---|---|
+| **Confirm sign up** | `confirm-signup.html` | `{{ .Token }} is your BenchBridge verification code` |
+| **Magic link or OTP** | `magic-link-otp.html` | `{{ .Token }} is your BenchBridge sign-in code` |
+| **Reset password** | `reset-password.html` | `{{ .Token }} is your BenchBridge password reset code` |
 
-### Reset Password
-Subject: `Your BenchBridge password reset code: {{ .Token }}`
-```html
-<h2>Reset your BenchBridge password</h2>
-<p>Your code is:</p>
-<p style="font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
-<p>Or click: <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password">Set a new password</a></p>
-<p>If you didn't ask for this, ignore this email. Your password stays the same.</p>
-```
+For each: open the row → paste the subject → in the message body (Source view) replace everything
+with the whole file → **Save**. Leave the `{{ ... }}` placeholders exactly as they are; Supabase fills them in.
+To change wording or colours, edit the files and paste again.
 
 ## Limits to know
 - **Codes per address:** Supabase allows a new email to the same address about **once per 60 seconds**.
