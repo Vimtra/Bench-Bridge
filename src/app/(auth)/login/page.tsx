@@ -9,7 +9,11 @@ export default async function LoginPage({ searchParams }: Props) {
   const params = await searchParams;
   const next = typeof params.next === "string" ? params.next : undefined;
   const initialError =
-    params.error === "link_expired" ? "That link is invalid or has expired. Please try again." : undefined;
+    params.error === "link_expired"
+      ? "That link is invalid or has expired. Please try again."
+      : params.error === "link_signin"
+        ? "Your email is confirmed. Please sign in to continue."
+        : undefined;
   const applying = Boolean(next?.match(/^\/jobs\/[0-9a-f-]{36}\/apply(\?ref=[0-9a-f-]{36})?$/i));
 
   return (

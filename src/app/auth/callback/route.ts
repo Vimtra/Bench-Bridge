@@ -18,6 +18,9 @@ export async function GET(request: NextRequest) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return go(next);
+    // Supabase already verified the email before redirecting here; only the automatic sign-in
+    // failed (link opened late or in another browser). Ask them to sign in, keeping `next`.
+    return go(`/login?error=link_signin&next=${encodeURIComponent(next)}`);
   }
 
   const tokenHash = searchParams.get("token_hash");
